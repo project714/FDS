@@ -1,0 +1,23 @@
+//Fibonacci (Non-Recursive)
+
+
+#include <iostream>
+using namespace std;
+
+int main(){
+int num_1=0 , num_2=1 ,new_num, i=1 , num ;
+
+cout<<"Enter number:";
+cin>>num;
+
+for(i=1;i<=num;i++)
+{
+  cout<<num_1<<" ";
+
+  new_num = num_1 + num_2;
+  num_1 = num_2;
+  num_2 = new_num;
+  
+}
+return 0;
+}

@@ -1,0 +1,139 @@
+//Assignment 6: Queue
+
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+#define MAX 10
+
+struct Task
+{
+    int taskID;
+    string taskName;
+};
+
+class Queue
+{
+    Task tasks[MAX];
+    int front, rear;
+
+public:
+    Queue()
+    {
+        front = -1;
+        rear = -1;
+    }
+
+    // Add a task to the queue
+    void enqueue()
+    {
+        if (rear == MAX - 1)
+        {
+            cout << "\nQueue Overflow! Task queue is full.\n";
+            return;
+        }
+
+        Task t;
+
+        cout << "Enter Task ID: ";
+        cin >> t.taskID;
+
+        cin.ignore();
+
+        cout << "Enter Task Name: ";
+        getline(cin, t.taskName);
+
+        if (front == -1)
+            front = 0;
+
+        rear++;
+        tasks[rear] = t;
+
+        cout << "\nTask added successfully!\n";
+    }
+
+    // Process the first task
+    void dequeue()
+    {
+        if (front == -1 || front > rear)
+        {
+            cout << "\nQueue Underflow! No tasks available.\n";
+            return;
+        }
+
+        cout << "\nProcessing Task...\n";
+        cout << "Task ID: " << tasks[front].taskID << endl;
+        cout << "Task Name: " << tasks[front].taskName << endl;
+
+        front++;
+
+        if (front > rear)
+        {
+            front = -1;
+            rear = -1;
+        }
+    }
+
+    // Display all pending tasks
+    void display()
+    {
+        if (front == -1)
+        {
+            cout << "\nNo pending tasks in the queue.\n";
+            return;
+        }
+
+        cout << "\nPending Tasks:\n";
+        cout << "-----------------------------\n";
+
+        for (int i = front; i <= rear; i++)
+        {
+            cout << "Task ID: " << tasks[i].taskID
+                 << " | Task Name: " << tasks[i].taskName << endl;
+        }
+    }
+};
+
+int main()
+{
+    Queue q;
+    int choice;
+
+    do
+    {
+        cout << "\n===== TASK SCHEDULING SYSTEM =====\n";
+        cout << "1. Add Task (Enqueue)\n";
+        cout << "2. Process Task (Dequeue)\n";
+        cout << "3. Display Pending Tasks\n";
+        cout << "4. Exit\n";
+
+        cout << "\nEnter your choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+        case 1:
+            q.enqueue();
+            break;
+
+        case 2:
+            q.dequeue();
+            break;
+
+        case 3:
+            q.display();
+            break;
+
+        case 4:
+            cout << "\nExiting Task Scheduling System...\n";
+            break;
+
+        default:
+            cout << "\nInvalid choice! Please try again.\n";
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}

@@ -1,0 +1,41 @@
+//Assignment 3: Cricket
+
+
+#include<iostream>
+using namespace std;
+int main(){
+	int list1[5] = {34,21,43,23,67};
+	int list2[5] = {28,44,57,71,93};
+	int combined[10];
+	
+	
+	//Copy list1 into combined array.
+	for (int i=0; i<5; i++){
+		combined[i] = list1[i];
+	}
+       
+       //Copy list2 into combined array.
+       for (int i=0; i<5; i++){
+	    combined[i+5] = list2[i];
+       }
+       
+       cout<< "Combined socre is :";
+       for (int i=0; i<10; i++){
+       	   cout<< combined[i] << " ";
+       }
+       
+       int total = 0;
+       int highest = combined[0];
+       for (int i = 0; i<10; i++){
+       	   total = total + combined[i];
+       	   
+       	   if (combined[i]> highest){
+       	   	highest = combined[i];
+       	   }
+       }
+       
+       
+       
+       cout << "\nTotal score of the match is :"<< total<< endl;
+       cout << "The player with the highest runs is :"<< highest<< endl;
+       }

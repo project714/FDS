@@ -1,0 +1,24 @@
+//Factorial(Non-Recursive)
+
+#include<iostream>
+using namespace std ;
+
+ int main()
+
+{
+   int fact = 1;
+   int i = 0,n;
+   
+   cout << "Enter No. ";
+   cin>>n;
+   
+   
+   for(i=1; i<=n; i++)
+       {
+          fact = fact * i ;
+       }
+       
+ cout << " factorial is : " << fact ;
+
+return 0 ;
+}

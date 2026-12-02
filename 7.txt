@@ -1,0 +1,173 @@
+
+//Assignment 7: Stack
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Node structure
+struct Node
+{
+    string action;
+    Node* next;
+};
+
+// Stack class
+class Stack
+{
+    Node* top;
+
+public:
+
+    // Constructor
+    Stack()
+    {
+        top = NULL;
+    }
+
+    // Push operation
+    void push(string action)
+    {
+        Node* newNode = new Node;
+
+        newNode->action = action;
+        newNode->next = top;
+
+        top = newNode;
+    }
+
+    // Pop operation
+    string pop()
+    {
+        if (top == NULL)
+        {
+            return "";
+        }
+
+        Node* temp = top;
+        string action = temp->action;
+
+        top = top->next;
+
+        delete temp;
+
+        return action;
+    }
+
+    // Check whether stack is empty
+    bool isEmpty()
+    {
+        return top == NULL;
+    }
+
+    // Display stack
+    void display()
+    {
+        if (isEmpty())
+        {
+            cout << "No actions available.\n";
+            return;
+        }
+
+        Node* temp = top;
+
+        while (temp != NULL)
+        {
+            cout << temp->action << endl;
+            temp = temp->next;
+        }
+    }
+};
+
+// Undo and Redo System
+int main()
+{
+    Stack undoStack, redoStack;
+
+    int choice;
+    string action;
+
+    do
+    {
+        cout << "\n===== UNDO / REDO SYSTEM =====\n";
+        cout << "1. Perform Action\n";
+        cout << "2. Undo Action\n";
+        cout << "3. Redo Action\n";
+        cout << "4. Display Undo Stack\n";
+        cout << "5. Display Redo Stack\n";
+        cout << "6. Exit\n";
+
+        cout << "\nEnter your choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+            case 1:
+                cin.ignore();
+
+                cout << "Enter action: ";
+                getline(cin, action);
+
+                undoStack.push(action);
+
+                // Clear redo stack after new action
+                while (!redoStack.isEmpty())
+                {
+                    redoStack.pop();
+                }
+
+                cout << "Action performed successfully!\n";
+                break;
+
+            case 2:
+                if (undoStack.isEmpty())
+                {
+                    cout << "Nothing to undo!\n";
+                }
+                else
+                {
+                    action = undoStack.pop();
+                    redoStack.push(action);
+
+                    cout << "Undo successful: "
+                         << action << endl;
+                }
+                break;
+
+            case 3:
+                if (redoStack.isEmpty())
+                {
+                    cout << "Nothing to redo!\n";
+                }
+                else
+                {
+                    action = redoStack.pop();
+                    undoStack.push(action);
+
+                    cout << "Redo successful: "
+                         << action << endl;
+                }
+                break;
+
+            case 4:
+                cout << "\nUndo Stack:\n";
+                undoStack.display();
+                break;
+
+            case 5:
+                cout << "\nRedo Stack:\n";
+                redoStack.display();
+                break;
+
+            case 6:
+                cout << "Exiting Undo/Redo System...\n";
+                break;
+
+            default:
+                cout << "Invalid choice!\n";
+        }
+
+    } while (choice != 6);
+
+    return 0;
+}

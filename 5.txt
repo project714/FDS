@@ -1,0 +1,319 @@
+//Assignment 5: sorting
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Student
+{
+    string name;
+    int rollNo;
+    double SGPA;
+};
+
+// Quick Sort Partition Function (First Element as Pivot)
+int partition(Student s[], int low, int high)
+{
+    double pivot = s[low].SGPA;
+    int i = low + 1;
+    int j = high;
+    Student temp;
+
+    while (i <= j)
+    {
+        while (i <= high && s[i].SGPA >= pivot)
+        {
+            i++;
+        }
+
+        while (s[j].SGPA < pivot)
+        {
+            j--;
+        }
+
+        if (i < j)
+        {
+            temp = s[i];
+            s[i] = s[j];
+            s[j] = temp;
+        }
+    }
+
+    temp = s[low];
+    s[low] = s[j];
+    s[j] = temp;
+
+    return j;
+}
+
+// Quick Sort Function
+void quickSort(Student s[], int low, int high)
+{
+    if (low < high)
+    {
+        int pi = partition(s, low, high);
+
+        quickSort(s, low, pi - 1);
+        quickSort(s, pi + 1, high);
+    }
+}
+
+int main()
+{
+    Student s[15] = {
+        {"Aarav", 1, 8.9},
+        {"Bob", 2, 9.0},
+        {"Chitra", 3, 8.2},
+        {"Saniya", 4, 7.42},
+        {"Gritav", 5, 7.8},
+        {"Riya", 6, 8.1},
+        {"Naina", 7, 9.0},
+        {"Atharva", 8, 8.5},
+        {"Sakshi", 9, 8.8},
+        {"Aayush", 10, 7.1},
+        {"Rutuja", 11, 9.1},
+        {"Samiksha", 12, 7.5},
+        {"Bhushan", 13, 6.5},
+        {"Tanishq", 14, 7.9},
+        {"Bhagyashree", 15, 8.2}
+    };
+
+    int choice, i, j;
+    Student temp;
+
+    do
+    {
+        cout << "\n1. Roll Number Sort";
+        cout << "\n2. Alphabetical Sort";
+        cout << "\n3. Top 10 Toppers";
+        cout << "\n4. Search by SGPA";
+        cout << "\n5. Search by Name";
+        cout << "\n6. Display All Students";
+        cout << "\n7. Exit";
+        cout << "\nEnter your choice: ";
+
+        cin >> choice;
+
+        switch (choice)
+        {
+            case 1:
+            {
+                // Bubble Sort by Roll Number
+
+                for (i = 0; i < 14; i++)
+                {
+                    for (j = 0; j < 14 - i; j++)
+                    {
+                        if (s[j].rollNo > s[j + 1].rollNo)
+                        {
+                            temp = s[j];
+                            s[j] = s[j + 1];
+                            s[j + 1] = temp;
+                        }
+                    }
+                }
+
+                cout << "\nStudents Sorted by Roll Number:\n";
+                cout << "\nRoll No\tName\t\tSGPA\n";
+
+                for (i = 0; i < 15; i++)
+                {
+                    cout << s[i].rollNo << "\t"
+                         << s[i].name << "\t\t"
+                         << s[i].SGPA << endl;
+                }
+
+                break;
+            }
+
+            case 2:
+            {
+                // Insertion Sort by Name
+
+                for (i = 1; i < 15; i++)
+                {
+                    temp = s[i];
+                    j = i - 1;
+
+                    while (j >= 0 && s[j].name > temp.name)
+                    {
+                        s[j + 1] = s[j];
+                        j--;
+                    }
+
+                    s[j + 1] = temp;
+                }
+
+                cout << "\nStudents Sorted Alphabetically:\n";
+                cout << "\nRoll No\tName\t\tSGPA\n";
+
+                for (i = 0; i < 15; i++)
+                {
+                    cout << s[i].rollNo << "\t"
+                         << s[i].name << "\t\t"
+                         << s[i].SGPA << endl;
+                }
+
+                break;
+            }
+
+            case 3:
+            {
+                // Quick Sort by SGPA (Descending Order)
+
+                quickSort(s, 0, 14);
+
+                cout << "\n===== TOP 10 TOPPERS =====\n";
+                cout << "\nRoll No\tName\t\tSGPA\n";
+
+                for (i = 0; i < 10; i++)
+                {
+                    cout << s[i].rollNo << "\t"
+                         << s[i].name << "\t\t"
+                         << s[i].SGPA << endl;
+                }
+
+                break;
+            }
+
+            case 4:
+            {
+                // Search by SGPA
+
+                double sgpa;
+                bool found = false;
+
+                cout << "\nEnter SGPA to search: ";
+                cin >> sgpa;
+
+                for (i = 0; i < 15; i++)
+                {
+                    if (s[i].SGPA == sgpa)
+                    {
+                        cout << "\nStudent Found!";
+                        cout << "\nName: " << s[i].name;
+                        cout << "\nRoll Number: " << s[i].rollNo;
+                        cout << "\nSGPA: " << s[i].SGPA << endl;
+
+                        found = true;
+                    }
+                }
+
+                if (!found)
+                {
+                    cout << "\nNo student found with this SGPA.\n";
+                }
+
+                break;
+            }
+
+            case 5:
+            {
+                // Iterative Binary Search by Name
+
+                string searchName;
+                bool found = false;
+
+                // First arrange names alphabetically
+                for (i = 1; i < 15; i++)
+                {
+                    temp = s[i];
+                    j = i - 1;
+
+                    while (j >= 0 && s[j].name > temp.name)
+                    {
+                        s[j + 1] = s[j];
+                        j--;
+                    }
+
+                    s[j + 1] = temp;
+                }
+
+                cout << "\nEnter student name to search: ";
+                cin >> searchName;
+
+                int low = 0, high = 14, mid;
+
+                while (low <= high)
+                {
+                    mid = (low + high) / 2;
+
+                    if (s[mid].name == searchName)
+                    {
+                        found = true;
+                        break;
+                    }
+                    else if (s[mid].name < searchName)
+                    {
+                        low = mid + 1;
+                    }
+                    else
+                    {
+                        high = mid - 1;
+                    }
+                }
+
+                if (found)
+                {
+                    cout << "\nStudent Found!";
+
+                    // Display all matching records
+                    int k = mid;
+
+                    while (k >= 0 && s[k].name == searchName)
+                    {
+                        k--;
+                    }
+
+                    k++;
+
+                    while (k < 15 && s[k].name == searchName)
+                    {
+                        cout << "\nName: " << s[k].name;
+                        cout << "\nRoll Number: " << s[k].rollNo;
+                        cout << "\nSGPA: " << s[k].SGPA << endl;
+
+                        k++;
+                    }
+                }
+                else
+                {
+                    cout << "\nStudent not found.\n";
+                }
+
+                break;
+            }
+
+            case 6:
+            {
+                // Display All Students
+
+                cout << "\n===== ALL STUDENTS =====\n";
+                cout << "\nRoll No\tName\t\tSGPA\n";
+
+                for (i = 0; i < 15; i++)
+                {
+                    cout << s[i].rollNo << "\t"
+                         << s[i].name << "\t\t"
+                         << s[i].SGPA << endl;
+                }
+
+                break;
+            }
+
+            case 7:
+            {
+                cout << "\nExiting program...\n";
+                break;
+            }
+
+            default:
+            {
+                cout << "\nInvalid choice! Please enter a number from 1 to 7.\n";
+            }
+        }
+
+    } while (choice != 7);
+
+    return 0;
+}
